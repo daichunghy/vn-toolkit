@@ -287,6 +287,9 @@ honest about what it covers.
 - **`isVietnamese` is a character heuristic, not a language detector.**
   `Nguyen`, `Tran` and `Le` are pure ASCII and return `false`. Canonically
   equivalent inputs (like composed and decomposed `Nguyễn`) give the same result.
+  Only characters present after NFC normalization count. For example, `ạ` plus
+  a combining ogonek becomes `ą` plus a combining dot below; neither character
+  is part of this heuristic.
 - **`deaccent` applies to all Unicode.** `café` → `cafe`. That is intentional:
   it uses NFD, not NFKD, so compatibility characters like the `ﬁ` ligature
   survive. NFKD would silently rewrite English text.
